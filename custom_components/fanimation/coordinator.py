@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import update_coordinator
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 from homeassistant.util import dt as dt_util
 
@@ -22,6 +23,19 @@ from .const import (
 )
 from .device import FanimationDevice, FanimationState
 from .options import get_option
+
+
+def _unreachable(message: str) -> UpdateFailed:
+    """Build the exception for a fan that cannot be reached.
+
+    HA 2026.12 added UpdateFailedUnreachable, which the coordinator logs once
+    at info level instead of at error level on every outage, as the
+    log-when-unavailable rule asks. hacs.json still allows HA 2025.8, so look
+    it up when needed and fall back to plain UpdateFailed on older releases.
+    Import it directly once the hacs.json minimum reaches 2026.12.
+    """
+    exc_type: type[UpdateFailed] = getattr(update_coordinator, "UpdateFailedUnreachable", UpdateFailed)
+    return exc_type(message)
 
 
 class FanimationCoordinator(DataUpdateCoordinator[FanimationState]):
@@ -135,11 +149,12 @@ class FanimationCoordinator(DataUpdateCoordinator[FanimationState]):
 
         if threshold > 0 and self._connection_failures >= threshold:
             # Hard unavailable — dismiss notification (HA shows unavailable natively).
-            # Hand logging off to HA's coordinator, which logs the UpdateFailed
-            # once and the recovery once via last_update_success.
+            # Hand logging off to HA's coordinator, which logs the failure once
+            # (at info level on HA 2026.12+, see _unreachable) and the recovery
+            # once via last_update_success.
             await self._async_dismiss_notification()
             self._unavailable_logged = False
-            raise UpdateFailed(f"{error_msg} after {self._connection_failures} attempts")
+            raise _unreachable(f"{error_msg} after {self._connection_failures} attempts")
 
         if self.data is not None:
             # Soft unavailable — return stale data, entities stay available.
@@ -157,7 +172,7 @@ class FanimationCoordinator(DataUpdateCoordinator[FanimationState]):
             return self.data
 
         # No prior state at all — must raise regardless of threshold
-        raise UpdateFailed(f"{error_msg} and no prior state available")
+        raise _unreachable(f"{error_msg} and no prior state available")
 
     async def async_start_fast_poll(self) -> None:
         """Switch to fast polling after a command."""

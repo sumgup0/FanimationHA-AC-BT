@@ -290,6 +290,53 @@ class TestLogWhenUnavailable:
         assert coordinator._unavailable_logged is False
 
 
+class TestUnreachableException:
+    """Hard failures raise UpdateFailedUnreachable where HA has it (2026.12+).
+
+    HA's coordinator logs plain UpdateFailed at error level on every outage;
+    the subclass makes it log the first failure once at info level, which is
+    what `log-when-unavailable` asks for. hacs.json still allows HA 2025.8,
+    so older HA must get plain UpdateFailed rather than an ImportError.
+    """
+
+    @pytest.mark.asyncio
+    async def test_reaching_the_threshold_raises_update_failed_unreachable(self) -> None:
+        from homeassistant.helpers.update_coordinator import UpdateFailedUnreachable
+
+        coordinator, mock_device, _ = _make_coordinator(unavailable_threshold=1)
+        coordinator.data = FanimationState(speed=1)
+        mock_device.async_get_status.side_effect = Exception("BLE timeout")
+
+        with pytest.raises(UpdateFailedUnreachable):
+            await coordinator._async_update_data()
+
+    @pytest.mark.asyncio
+    async def test_failing_with_no_prior_state_raises_update_failed_unreachable(self) -> None:
+        from homeassistant.helpers.update_coordinator import UpdateFailedUnreachable
+
+        coordinator, mock_device, _ = _make_coordinator(unavailable_threshold=0)
+        mock_device.async_get_status.side_effect = Exception("BLE timeout")
+
+        with pytest.raises(UpdateFailedUnreachable):
+            await coordinator._async_update_data()
+
+    @pytest.mark.asyncio
+    async def test_home_assistant_before_2026_12_gets_plain_update_failed(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        from homeassistant.helpers import update_coordinator
+        from homeassistant.helpers.update_coordinator import UpdateFailed
+
+        monkeypatch.delattr(update_coordinator, "UpdateFailedUnreachable")
+        coordinator, mock_device, _ = _make_coordinator(unavailable_threshold=1)
+        coordinator.data = FanimationState(speed=1)
+        mock_device.async_get_status.side_effect = Exception("BLE timeout")
+
+        with pytest.raises(UpdateFailed) as excinfo:
+            await coordinator._async_update_data()
+        assert type(excinfo.value) is UpdateFailed
+
+
 class TestFastPoll:
     """Cover the fast/slow poll transition and async_start_fast_poll."""
 
