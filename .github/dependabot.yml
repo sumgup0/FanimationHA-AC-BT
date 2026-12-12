@@ -1,0 +1,23 @@
+version: 2
+updates:
+  # Workflow actions. Branch-pinned refs (hassfest@master, hacs/action@main)
+  # have no version, so Dependabot leaves them alone.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "chore"
+
+  # Test dependencies. A bump to pytest-homeassistant-custom-component changes
+  # which Home Assistant version CI installs, so review that PR on its own.
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore"
+    open-pull-requests-limit: 5
