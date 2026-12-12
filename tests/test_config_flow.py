@@ -4,7 +4,7 @@ These tests verify the Bluetooth discovery flow, manual MAC entry,
 duplicate-MAC abort, and unreachable-device error handling.
 
 **Requires the full HA test harness (Linux CI only).**
-``pytest-homeassistant-custom-component`` provides the ``hass`` fixture
+``pytest-homeassistant`` provides the ``hass`` fixture
 and patches HA internals; it does not load on Windows (``fcntl`` missing).
 """
 
@@ -29,7 +29,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.fanimation.const import CONF_SPEED_COUNT, DOMAIN
 
