@@ -75,6 +75,7 @@ Starting with Home Assistant 2026.11, HACS is built in as the **Marketplace**.
 
 Bluetooth auto-discovery of the fan only starts after the next Home Assistant restart. If you would rather have the fan discovered than enter its MAC address, restart Home Assistant after step 2.
 
+<!-- ha-marketplace:exclude-start -->
 ### Home Assistant 2025.8 to 2026.10 (HACS)
 
 This integration is in the **HACS default store**, so no custom repository is needed.
@@ -91,6 +92,7 @@ This integration is in the **HACS default store**, so no custom repository is ne
 1. Copy the `custom_components/fanimation/` folder into your Home Assistant `config/custom_components/` directory.
 2. Restart Home Assistant.
 3. Add the integration via **Settings -> Devices & Services**.
+<!-- ha-marketplace:exclude-end -->
 
 ## Removing the integration
 
