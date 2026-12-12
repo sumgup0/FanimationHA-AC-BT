@@ -101,6 +101,17 @@ class FanimationFan(FanimationEntity, FanEntity):
         await super().async_will_remove_from_hass()
 
     @callback
+    def async_entity_id_changed(self, old_entity_id: str) -> None:
+        """Let HA rename this entity in place instead of removing and re-adding it.
+
+        Since HA 2026.11 a custom entity class that defines its own add/remove
+        hooks is re-added on every entity_id change unless it defines this
+        method; that fallback ends in 2027.11. Nothing here is keyed on the
+        entity_id (the repair issue id uses the config entry), so there is
+        nothing to move. Older HA never calls this.
+        """
+
+    @callback
     def _handle_coordinator_update(self) -> None:
         """Re-evaluate the speed-count issue on each poll, then write entity state."""
         self._evaluate_speed_count_issue()
