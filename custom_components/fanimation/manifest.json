@@ -5,6 +5,7 @@
   "categories": ["climate.fans_ventilation"],
   "codeowners": ["@sumgup0"],
   "config_flow": true,
+  "connectivity": ["bluetooth"],
   "dependencies": ["bluetooth", "bluetooth_adapters"],
   "documentation": "https://github.com/sumgup0/FanimationHA-AC-BT",
   "integration_type": "device",

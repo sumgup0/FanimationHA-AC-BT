@@ -471,3 +471,45 @@ class TestSpeedCountRepairIssue:
         with patch("custom_components.fanimation.fan.ir.async_delete_issue") as delete:
             await fan.async_will_remove_from_hass()
         delete.assert_called_once_with(fan.hass, "fanimation", "speed_count_out_of_range_test_entry")
+
+
+class TestEntityIdChangeInPlace:
+    """HA 2026.11+ renames an entity in place only if its class opts in.
+
+    A custom entity class that defines its own add/remove hooks (the fan does,
+    for the speed-count repair issue) is removed and re-added on every
+    entity_id change until it defines ``async_entity_id_changed``. The re-add
+    path is HA's backwards compatibility and goes away in 2027.11.
+    """
+
+    @pytest.mark.parametrize(
+        ("module", "class_name"),
+        [
+            ("custom_components.fanimation.fan", "FanimationFan"),
+            ("custom_components.fanimation.light", "FanimationLight"),
+            ("custom_components.fanimation.number", "FanimationTimer"),
+        ],
+    )
+    def test_home_assistant_renames_every_entity_in_place_without_re_adding(self, module: str, class_name: str) -> None:
+        import importlib
+
+        # Private HA helper; it is removed with the re-add fallback in 2027.11,
+        # and this test should go with it.
+        from homeassistant.helpers.entity import _entity_class_requires_readd
+
+        entity_class = getattr(importlib.import_module(module), class_name)
+        assert _entity_class_requires_readd(entity_class) is False
+
+    def test_entity_id_change_leaves_the_speed_count_issue_alone(self) -> None:
+        """The issue id is keyed on the config entry, not the entity_id."""
+        fan, coord = _make_fan(speed_count=3)
+        fan.hass = MagicMock()
+        coord.data = FanimationState(speed=5)
+        with (
+            patch("custom_components.fanimation.fan.ir.async_create_issue") as create,
+            patch("custom_components.fanimation.fan.ir.async_delete_issue") as delete,
+        ):
+            fan.async_entity_id_changed("fan.old_entity_id")
+
+        create.assert_not_called()
+        delete.assert_not_called()
