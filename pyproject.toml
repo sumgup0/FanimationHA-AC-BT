@@ -28,6 +28,11 @@ ignore = [
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+# Since HA 2026.12, importing homeassistant aliases httpx to httpx2 and fails
+# if httpx is already imported. respx's pytest plugin imports httpx at plugin
+# load, before any test module, so it must stay off (pytest-homeassistant
+# README; respx itself still works when imported directly).
+addopts = "-p no:respx"
 
 [tool.mypy]
 # Foundation for the Platinum `strict-typing` rule. Run locally with:

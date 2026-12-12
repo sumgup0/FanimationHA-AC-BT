@@ -12,7 +12,7 @@ updates:
     commit-message:
       prefix: "chore"
 
-  # Test dependencies. A bump to pytest-homeassistant-custom-component changes
+  # Test dependencies. A bump to pytest-homeassistant changes
   # which Home Assistant version CI installs, so review that PR on its own.
   - package-ecosystem: "pip"
     directory: "/"

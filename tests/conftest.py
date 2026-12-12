@@ -7,7 +7,7 @@ stubs **before** importing any integration code.  This lets ``_build_packet``,
 ``_parse_response``, and ``FanimationState`` load without pulling in the full
 HA bluetooth stack.
 
-Config-flow tests require the full ``pytest-homeassistant-custom-component``
+Config-flow tests require the full ``pytest-homeassistant``
 harness (Linux CI only) and are skipped automatically on Windows.
 """
 
@@ -25,7 +25,7 @@ from unittest.mock import MagicMock
 #
 # On Windows ONLY we also stub bluetooth and bleak_retry_connector because
 # those packages have Linux-specific extensions.  On Linux CI the real
-# packages are available (installed by pytest-homeassistant-custom-component)
+# packages are available (installed by pytest-homeassistant[bluetooth])
 # and the config-flow tests need the genuine BluetoothServiceInfoBleak.
 # ---------------------------------------------------------------------------
 
