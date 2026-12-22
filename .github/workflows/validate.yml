@@ -10,6 +10,11 @@ on:
 
 permissions: {}
 
+# Both validators are pinned to a commit, but each one runs a Docker image that
+# is not pinned (hassfest:latest and hacs/action:main). That is deliberate: the
+# checks should follow current Home Assistant and HACS rules. The pins only stop
+# the wrapper actions from changing unreviewed.
+
 jobs:
   hassfest:
     name: Hassfest validation
@@ -19,7 +24,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Run hassfest validation
-        uses: home-assistant/actions/hassfest@master
+        uses: home-assistant/actions/hassfest@07f46fd2e19967768b5fd3000f91f857452b767c # 2026.11.0
 
   hacs:
     name: HACS validation
@@ -28,7 +33,8 @@ jobs:
       - name: Checkout the repository
         uses: actions/checkout@v7
 
+      # The newest hacs/action release is from 2022, so this pins a main commit.
       - name: Run HACS validation
-        uses: hacs/action@main
+        uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa # main, 2026-06-08
         with:
           category: integration
