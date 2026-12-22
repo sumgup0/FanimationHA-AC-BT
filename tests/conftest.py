@@ -57,7 +57,7 @@ from custom_components.fanimation.const import (
 from custom_components.fanimation.coordinator import FanimationCoordinator
 from custom_components.fanimation.device import FanimationState
 
-TEST_MAC = "50:8C:B1:4A:16:A0"
+TEST_MAC = "00:00:5E:00:53:A0"
 TEST_NAME = "Test Fan"
 
 

@@ -8,7 +8,7 @@ Strategy:
     4. Wait and re-poll to see if timer counts down
 
 Usage:
-    python test_timer.py 50:8C:B1:4A:16:A0
+    python test_timer.py 00:00:5E:00:53:A0
 """
 
 import asyncio
@@ -108,11 +108,14 @@ def confirm(prompt: str) -> bool:
 async def main():
     global log_file
 
+    if len(sys.argv) < 2:
+        sys.exit("Usage: python test_timer.py <fan MAC address>")
+
     os.makedirs("logs", exist_ok=True)
     log_filename = f"logs/test_timer_{datetime.now().strftime('%Y%m%d_%H%M%S')}.log"
     log_file = open(log_filename, "w", encoding="utf-8")
 
-    mac = sys.argv[1] if len(sys.argv) > 1 else "50:8C:B1:4A:16:A0"
+    mac = sys.argv[1]
     log(f"Connecting to {mac}...")
 
     async with BleakClient(mac, timeout=20.0) as client:

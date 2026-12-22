@@ -12,7 +12,7 @@ import pytest
 
 from custom_components.fanimation.config_flow import _normalize_mac
 
-CANONICAL = "50:8C:B1:4A:16:A0"
+CANONICAL = "00:00:5E:00:53:A0"
 
 
 class TestConsistentSeparators:
@@ -21,12 +21,12 @@ class TestConsistentSeparators:
     @pytest.mark.parametrize(
         "raw",
         [
-            "50:8C:B1:4A:16:A0",  # colons
-            "50-8C-B1-4A-16-A0",  # dashes
-            "508C.B14A.16A0",  # dotted (Cisco style)
-            "508CB14A16A0",  # bare hex
-            "50:8c:b1:4a:16:a0",  # lowercase
-            "  50:8C:B1:4A:16:A0  ",  # surrounding whitespace
+            "00:00:5E:00:53:A0",  # colons
+            "00-00-5E-00-53-A0",  # dashes
+            "0000.5E00.53A0",  # dotted (Cisco style)
+            "00005E0053A0",  # bare hex
+            "00:00:5e:00:53:a0",  # lowercase
+            "  00:00:5E:00:53:A0  ",  # surrounding whitespace
         ],
     )
     def test_accepted_and_canonicalised(self, raw: str) -> None:
@@ -44,12 +44,12 @@ class TestMixedSeparators:
     @pytest.mark.parametrize(
         "raw",
         [
-            "50:8C:B1:4A16:A0",  # a colon dropped mid-address
-            "50:8CB14A16A0",  # only the first separator typed
-            "508CB14A16:A0",  # only the last separator typed
-            "50-8C:B1-4A:16-A0",  # dashes and colons mixed
-            "50 8C B1 4A 16 A0",  # spaces
-            "50:8C-B1.4A 16A0",  # every separator at once
+            "00:00:5E:0053:A0",  # a colon dropped mid-address
+            "00:005E0053A0",  # only the first separator typed
+            "00005E0053:A0",  # only the last separator typed
+            "00-00:5E-00:53-A0",  # dashes and colons mixed
+            "00 00 5E 00 53 A0",  # spaces
+            "00:00-5E.00 53A0",  # every separator at once
         ],
     )
     def test_accepted_and_canonicalised(self, raw: str) -> None:
@@ -66,10 +66,10 @@ class TestRejected:
             "   ",
             "not-a-mac",
             "not-a-mac-address",
-            "50:8C:B1:4A:16",  # 10 hex digits — too short
-            "50:8C:B1:4A:16:A0:FF",  # 14 hex digits — too long
-            "50:8C:B1:4A:16:AG",  # G is not hex
-            "50:8C:B1:4A:16:A",  # 11 hex digits
+            "00:00:5E:00:53",  # 10 hex digits — too short
+            "00:00:5E:00:53:A0:FF",  # 14 hex digits — too long
+            "00:00:5E:00:53:AG",  # G is not hex
+            "00:00:5E:00:53:A",  # 11 hex digits
             "CeilingFan",
         ],
     )
@@ -83,6 +83,6 @@ def test_output_is_stable_under_reapplication() -> None:
     The reconfigure flow compares the result against the stored unique_id, so a
     non-idempotent normaliser would make an unchanged MAC look like a change.
     """
-    once = _normalize_mac("50:8C:B1:4A16:A0")
+    once = _normalize_mac("00:00:5E:0053:A0")
     assert once is not None
     assert _normalize_mac(once) == once

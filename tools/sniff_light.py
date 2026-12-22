@@ -2,7 +2,7 @@
 Remote Sniffing Script — monitors fan state while you use the physical remote.
 
 Usage:
-    python sniff_light.py 50:8C:B1:4A:16:A0
+    python sniff_light.py 00:00:5E:00:53:A0
 
 Instructions:
     1. Run this script (it connects and listens)
@@ -116,11 +116,14 @@ def notification_handler(sender, data: bytearray):
 async def main():
     global log_file
 
+    if len(sys.argv) < 2:
+        sys.exit("Usage: python sniff_light.py <fan MAC address>")
+
     os.makedirs("logs", exist_ok=True)
     log_filename = f"logs/sniff_{datetime.now().strftime('%Y%m%d_%H%M%S')}.log"
     log_file = open(log_filename, "w", encoding="utf-8")
 
-    mac = sys.argv[1] if len(sys.argv) > 1 else "50:8C:B1:4A:16:A0"
+    mac = sys.argv[1]
     log(f"Connecting to {mac}...")
 
     async with BleakClient(mac, timeout=20.0) as client:

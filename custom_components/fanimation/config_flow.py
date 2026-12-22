@@ -65,7 +65,7 @@ def _normalize_mac(raw: str) -> str | None:
     """Normalise user MAC input to canonical uppercase colon form, or None if invalid.
 
     Separators are stripped before validating rather than pattern-matched, so any
-    mixture is accepted — ``50:8C:B1:4A16:A0`` and ``50 8C B1 4A 16 A0`` work as
+    mixture is accepted — ``00:00:5E:0053:A0`` and ``00 00 5E 00 53 A0`` work as
     well as the consistent forms. ``format_mac`` alone is not enough: it only
     recognises all-colon, all-dash, dotted or bare input and silently returns
     anything else unchanged, so a partially separated address (easy to produce by
