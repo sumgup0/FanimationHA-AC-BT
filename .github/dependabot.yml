@@ -1,7 +1,6 @@
 version: 2
 updates:
-  # Workflow actions. Branch-pinned refs (hassfest@master, hacs/action@main)
-  # have no version, so Dependabot leaves them alone.
+  # Workflow actions, including the commit-pinned validators in validate.yml.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

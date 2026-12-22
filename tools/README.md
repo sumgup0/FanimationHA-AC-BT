@@ -22,7 +22,7 @@ source venv/bin/activate            # macOS / Linux
 pip install -r requirements.txt
 
 # Run a script (replace the MAC with your fan's address)
-python probe_fan.py 50:8C:B1:4A:16:A0
+python probe_fan.py 00:00:5E:00:53:A0
 ```
 
 > **Windows PowerShell note:** if `Activate.ps1` is blocked by execution policy, run

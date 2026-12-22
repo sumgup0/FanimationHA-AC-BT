@@ -350,7 +350,7 @@ A minimal example using the [bleak](https://github.com/hbldh/bleak) library (v2.
 import asyncio
 from bleak import BleakClient
 
-DEVICE_MAC  = "50:8C:B1:4A:16:A0"  # Replace with your fan's MAC
+DEVICE_MAC  = "00:00:5E:00:53:A0"  # Replace with your fan's MAC
 CHAR_WRITE  = "0000e001-0000-1000-8000-00805f9b34fb"
 CHAR_NOTIFY = "0000e002-0000-1000-8000-00805f9b34fb"
 

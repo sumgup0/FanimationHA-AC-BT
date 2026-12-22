@@ -6,7 +6,7 @@ GATT characteristics to map the fan control protocol.
 
 Usage:
     python probe_fan.py                          # Scan for CEILINGFAN devices
-    python probe_fan.py 50:8C:B1:4A:16:A0       # Connect to specific MAC
+    python probe_fan.py 00:00:5E:00:53:A0       # Connect to specific MAC
 """
 
 import asyncio

@@ -204,7 +204,7 @@ The poll interval is not configurable. The **Unavailable threshold** option does
 - **State seems to lag the physical remote.** The RF remote is independent of Bluetooth; the integration polls and reconciles state, so remote changes appear after the next poll rather than instantly.
 - **Sleep timer won't set / immediately reads 0?** The fan must be *running* before you set a timer - the BTCR9 controller silently ignores a timer set while the fan is off. Turn the fan on first, then set the minutes.
 - **Replaced your receiver or fan?** Use **Reconfigure** (Settings -> Devices & Services -> the entry's three-dot menu -> Reconfigure) to change the MAC address in place - entity history and automations survive, no delete-and-re-add needed.
-- **Reporting a bug?** Attach a diagnostics download (the fan's device page -> **Download diagnostics**) to your issue - it captures the integration's state with identifiers redacted.
+- **Reporting a bug?** Attach a diagnostics download (the fan's device page -> **Download diagnostics**) to your issue - it captures the integration's state with the fan's MAC address redacted. The name you gave the fan is still included, so check the file before posting it.
 - **I have a Fanimation *WiFi* fan.** This integration is Bluetooth-only and cannot control WiFi fans - see the note at the top.
 
 ## For Developers
